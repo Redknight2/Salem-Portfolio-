@@ -1,0 +1,207 @@
+/* Custom Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    scroll-behavior: smooth;
+    padding: 0;
+    font-family: Times New Roman;
+}
+
+:root {
+    --primary-color: rgb(125,24,24);
+    --base-variant: rgba(158,158,158,0.764);
+    --secondary-text: rgb(255,255,255);
+    --accent-color: rgb(11,143,240);
+    --main-color: rgba(25,97,242,0.82);
+    --text-color: rgb(255,255,255);
+    --base-color: rgba(54,132,242,0.892);
+    --ui-success: rgba(19,120,194,0.727);
+    --ui-continue: rgb(4,57,96);
+    --bg-black: rgba(0,0,0,0.82);
+    /* --- Global Sizing/Spacing (Optional but helpful) --- */
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+}
+
+body {
+    font-family: Times New Roman;
+    scroll-behavior: smooth;
+    animation: slideInHero 3s;
+    background-color: var(--text-color);
+    max-height: 1000vh;
+    /* Adjust for fixed navbar */
+}
+
+header {
+    position: fixed;
+}
+
+nav {
+    display: flex;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 30px;
+}
+
+.message {
+    font-size: 1rem;
+
+    background-image: linear-gradient(to right, var(--ui-success), var(--text-color));
+    background-clip: text;
+    color: transparent;
+}
+
+
+nav .container .sidebar {
+    padding: 40px 10px;
+    display: block;
+    position: fixed;
+    right: 0;
+    top: 0;
+    background: linear-gradient(200deg, var(--primary-color) 20%, var(--main-color) 80%);
+    backdrop-filter: blur(100px);
+    height: 100%;
+    width: 250px;
+    transform: translateX(100%);
+    transition: 0.3s ease-in-out;
+    z-index: 9999;
+    border-left: 1px solid var(--text-color);
+}
+
+nav .container .sidebar ul li {
+    list-style: none;
+    margin: 20px;
+    line-height: 30px;
+}
+
+ul li a {
+    position: relative;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+    width: max-content;
+}
+
+ul li a::after {
+    position: absolute;
+    content: '';
+    background: linear-gradient(to right, var(--base-color), var(--text-color));
+    width: 0;
+    height: 4px;
+    bottom: -5px;
+    left: 0;
+    border-radius: 100px;
+    transition: 100ms ease-in-out;
+}
+
+ul li a:hover::after {
+    width: 100%;
+}
+
+nav .container .sidebar #theme-switch {
+    margin-bottom: 50px;
+    background-color: var(--ui-success);
+}
+
+.sidebar .btn {
+    font-family: Times New Roman;
+    font-size: 0.7rem;
+}
+
+.btn {
+    padding: 8px 20%;
+    margin: 20px;
+    background-color: var(--accent-color);
+    outline: none;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: 0.8s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:hover {
+    background: linear-gradient(to right, #fff, var(--text-color));
+    color: rgb(11,143,240);
+}
+
+/* Hamburger Icon Styling */
+.hamburger-icon {
+    display: none;
+    /* Hidden by default on desktop */
+    cursor: pointer;
+    padding: 1px;
+    z-index: 100;
+    position: fixed;
+    top: 15px;
+    right: 5px;
+}
+
+.bar {
+    display: block;
+    width: 30px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: white;
+    transition: all 0.3s ease-in-out;
+}
+
+nav .container .sidebar.active {
+    transform: translateX(0);
+    /* Slide into view */
+}
+
+/* Show the hamburger icon */
+.hamburger-icon {
+    display: block;
+}
+
+/* Animation for the 'X' (close) icon when 'active' class is added */
+
+/* Top bar: rotate and move down/right */
+.hamburger-icon.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+/* Middle bar: fade out */
+.hamburger-icon.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+/* Bottom bar: rotate and move up/right */
+.hamburger-icon.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Social Icons*/
+.social-icons a:hover {
+    color: #3498db !important;
+}
+
+#home {
+    animation: float 2s linear;
+}
+
+.home img {
+    animation: fadeInUp 5s linear;
+}
+
+a {
+    text-decoration: none;
+}
+footer {
+  text-align: center;
+  font-style: italic;
+  font-weight: bold;
+}

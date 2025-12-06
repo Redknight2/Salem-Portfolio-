@@ -1,0 +1,40 @@
+
+.darkmode {
+  --primary-color: rgb(0,0,0);
+  --base-variant: rgba(243,109,109,0.936);
+  --secondary-text: blue;
+  --accent-color: rgb(11,143,240);
+  --main-color: rgba(0,0,0,0.82);
+  --text-color: rgb(255,255,255);
+  --base-color: red;
+  --bg-black: rgb(165,165,165);
+  --ui-success: rgba(19,120,194,0.727); /* Medium Sea Green (For form success messages) */
+  --ui-continue: rgb(4,57,96);
+}
+#theme-switch {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  border: none;
+  position: fixed;
+  top: 7px;
+  right: 180px;
+  z-index: 1;
+}
+
+#theme-switch svg:last-child {
+  display: none;
+}
+
+.darkmode #theme-switch svg:first-child {
+  display: none;
+}
+
+.darkmode #theme-switch svg:last-child {
+  display: block;
+} 
